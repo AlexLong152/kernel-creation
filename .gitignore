@@ -1,0 +1,13 @@
+# generated kernels and reports (the default output folder of generate.py)
+out/
+# build products
+*.o
+*.mod
+*.aux
+*.latexlog
+__pycache__/
+# notes for coding assistants
+CLAUDE.md
+.claude/
+# the Feynman-rules notebook is not distributed with this repository
+nb/*.nb

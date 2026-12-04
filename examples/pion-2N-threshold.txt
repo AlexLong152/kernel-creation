@@ -1,0 +1,19 @@
+process: pion + 2N -> pion + 2N, order <= 3, kinematics threshold   (the full write-up is pion-diagrams.pdf)
+notation: i*M; Q<i> momentum transferred to nucleon i; p<i> incoming momentum of nucleon i; k, kp probe momenta; w probe energy;
+  dot[x,y], eps[x,y,z], comp[v,a], delta[a,b]; tau<i>z = tau_i . e3; epsIn, eps0In, epsOut, eps0Out photon polarizations (out conjugated);
+  ein, eout pion isospin vectors (eout conjugated); N<i>(legs ; legs) vertices of nucleon i in time order, * = L_piN^(2); V<j> meson vertex.
+
+[1] order 3:  N1(N2,in,out)  N2(N1)
+    ((I/8)*(1 + 4*alpha)*gA^2*comp[tau1, aout]*comp[tau2, ain]*dot[Q1, sigma1]*dot[Q1, sigma2])/(F^4*(M^2 + dot[Q1, Q1])) + dot[Q1, sigma1]*dot[Q1, sigma2]*(((I/8)*(1 + 4*alpha)*gA^2*comp[tau1, ain]*comp[tau2, aout])/(F^4*(M^2 + dot[Q1, Q1])) + ((I/2)*alpha*gA^2*delta[ain, aout]*dot[tau1, tau2])/(F^4*(M^2 + dot[Q1, Q1])))
+
+[2] order 3:  N1(N2)  N2(N1,in,out)
+    ((I/8)*(1 + 4*alpha)*gA^2*comp[tau1, aout]*comp[tau2, ain]*dot[Q1, sigma1]*dot[Q1, sigma2])/(F^4*(M^2 + dot[Q1, Q1])) + dot[Q1, sigma1]*dot[Q1, sigma2]*(((I/8)*(1 + 4*alpha)*gA^2*comp[tau1, ain]*comp[tau2, aout])/(F^4*(M^2 + dot[Q1, Q1])) + ((I/2)*alpha*gA^2*delta[ain, aout]*dot[tau1, tau2])/(F^4*(M^2 + dot[Q1, Q1])))
+
+[3] order 3:  N1(N2,in)  N2(N1,out)
+    ((-1/4*I)*M^2*comp[tau1, aout]*comp[tau2, ain])/(F^4*dot[Q1, Q1]) + ((I/4)*M^2*delta[ain, aout]*dot[tau1, tau2])/(F^4*dot[Q1, Q1])
+
+[4] order 3:  N1(N2,out)  N2(N1,in)
+    ((-1/4*I)*M^2*comp[tau1, ain]*comp[tau2, aout])/(F^4*dot[Q1, Q1]) + ((I/4)*M^2*delta[ain, aout]*dot[tau1, tau2])/(F^4*dot[Q1, Q1])
+
+[5] order 3:  N1(V1)  N2(V1)  V1(N1,N2,in,out)
+    ((-1/4*I)*comp[tau1, aout]*comp[tau2, ain]*(4*alpha*gA^2*M^2 + gA^2*dot[Q1, Q1] + 4*alpha*gA^2*dot[Q1, Q1])*dot[Q1, sigma1]*dot[Q1, sigma2])/(F^4*(M^2 + dot[Q1, Q1])^2) + dot[Q1, sigma1]*dot[Q1, sigma2]*(((-1/4*I)*comp[tau1, ain]*comp[tau2, aout]*(4*alpha*gA^2*M^2 + gA^2*dot[Q1, Q1] + 4*alpha*gA^2*dot[Q1, Q1]))/(F^4*(M^2 + dot[Q1, Q1])^2) - ((I/4)*(gA^2*M^2*delta[ain, aout] + 4*alpha*gA^2*M^2*delta[ain, aout] + 4*alpha*gA^2*delta[ain, aout]*dot[Q1, Q1])*dot[tau1, tau2])/(F^4*(M^2 + dot[Q1, Q1])^2))

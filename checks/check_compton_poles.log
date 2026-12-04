@@ -1,0 +1,15 @@
+41 non-vanishing diagrams (57 s): order 3: 9, order 4 with one vertex per nucleon: 8, order 4 pole diagrams: 24
+order 3
+  ok      sum of the diagrams = i K T, K of Eqs. (34), (35)
+  ok      no other isospin operator
+  ok      crossing symmetric
+order 4
+  ok      part with T = tau1.tau2 - tau1_z tau2_z of all diagrams = i K T, K of Eqs. (38), (39)
+  ok      no term without tau, with tau1_z or with tau2_z alone
+  ok      diagrams with one vertex per nucleon contain only (tau1 x tau2)_z
+  ok      with only one time order of each pair ("DropNucleonStates") the T part is not that of the paper
+  ok      part with (tau1 x tau2)_z of the pole diagrams = formula derived from Eqs. (38), (39) (header of this file)
+  ok      crossing symmetric
+  ok      not crossing symmetric with only one time order of each pair
+  size of the (tau1 x tau2)_z part relative to the T part at the four points: pole diagrams {27.40, 1.62, 0.40, 2.18}, diagrams with one vertex per nucleon (1/m correction of the pi-gamma-NN vertex) {15.79, 0.01, 0.20, 0.74}
+all checks passed

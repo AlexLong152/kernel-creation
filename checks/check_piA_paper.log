@@ -1,0 +1,13 @@
+meson vertices with 1 or 3 pions and 0, 1, 2 photons from the expansion of L_pipi^(2): all zero
+2N: 5 non-vanishing diagrams at threshold (10 s)
+2N  sum of diagrams vs Eq.(6)+Eq.(7):  max |ours - paper| = 0.   (typical |ours| = 29.02904886985309)
+2N  diagrams without gA vs Eq.(6):  max |ours - paper| = 0.   (typical |ours| = 303.2)
+2N:  alpha dependence of the sum = 0.
+3N: 27 non-vanishing diagrams at threshold (30 s)
+3N:  alpha dependence of the sum = 0.
+3N  sum of diagrams vs Sum over special nucleon of [Eq.(12) + Eqs.(54)-(60)], q2 = 1 Q2:  max |ours - paper| = 0.   (typical |ours| = 51001.56150021114)
+3N  sum of diagrams vs Sum over special nucleon of [Eq.(12) + Eqs.(54)-(60)], q2 = -1 Q2 (must differ):  max |ours - paper| = 1.2565798612254903*^7   (typical |ours| = 2.417765813488696*^7)
+3N  diagrams without gA vs Eq.(12) summed over the middle nucleon:  max |ours - paper| = 0.   (typical |ours| = 0.01763087328149142)
+4N: 2 chain diagrams (1 s)
+4N  chain diagrams vs Eq.(14):  max |ours - paper| = 0.   (typical |ours| = 0.0004616284284553217)
+all checks passed
