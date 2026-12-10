@@ -5,7 +5,7 @@
      order 4:  Eqs. (38), (39), the pole terms: one photon couples through a 1/m vertex (convection current
                e eps.(p + p')/2m, or magnetic moment) to a nucleon that is joined to its pion vertex by a static
                propagator, +1/omega or -1/omega for the two time orders.
-   The pole terms need "OneVertexPerNucleon" -> False (generate.py --nucleon-poles) and both time orders.
+   The pole terms need "OneVertexPerNucleon" -> False (the default of generate.py) and both time orders.
    Real photons with transverse polarisation, as in generate.py: eps.k = eps'.k' = 0, eps_0 = 0, k^2 = k'^2 = w^2.
    Exact rational arithmetic at random vectors.
 

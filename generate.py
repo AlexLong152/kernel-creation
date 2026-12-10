@@ -99,7 +99,6 @@ def main():
                     help="coulomb: transverse real photons, eps_0 = 0, eps.k = 0, k^2 = omega^2 (default); general: keep eps_0, eps.k")
     ap.add_argument("--no-poles", action="store_true",
                     help="one vertex per nucleon only: no nucleon-pole terms (and no Delta terms)")
-    ap.add_argument("--nucleon-poles", action="store_true", help=argparse.SUPPRESS)   # the default now; accepted for old scripts
     ap.add_argument("--no-delta", action="store_true", help="no terms with a Delta(1232)")
     ap.add_argument("--rho", action="store_true", help="add rho-meson exchange (two orders above the pion exchange)")
     ap.add_argument("--no-recoil", action="store_true", help="no recoil corrections")

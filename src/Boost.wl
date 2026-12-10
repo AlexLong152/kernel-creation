@@ -21,7 +21,7 @@
    Option "Order" -> 1 keeps the first order; 0 returns amp itself.
 
    Relation to the generator.  For a tree amplitude there is nothing to add: the diagrams generated for one nucleon
-   with --nucleon-poles depend on p through the 1/m vertices, and that dependence is the boost of the leading
+   with pole terms (the default) depend on p through the 1/m vertices, and that dependence is the boost of the leading
    order.  checks/check_boost.wls verifies this (photoproduction of charged and neutral pions, order 1/m), which
    is at the same time a test of the 1/m vertices.  KCboost is for the part of the one-nucleon amplitude that the
    generator does not make: loops and counter terms, in practice the empirical multipoles.

@@ -1,4 +1,4 @@
-!> Two-nucleon kernel of neutral-pion photoproduction at threshold, generated with --nucleon-poles, against the
+!> Two-nucleon kernel of neutral-pion photoproduction at threshold, with its pole terms (the default), against the
 !> kernel of the density code: varsub-PiPhotoThresh.2n of DensityScattering
 !> (https://github.com/AlexLong152/DensityScattering), which codes Lenkewitz et al., Eur. Phys. J. A 49 (2013) 20:
 !> the order-q^3 diagrams (a), (b) and the "static" order-q^4 corrections a1 ... a4, b1 (Eqs. (24), (25) there).

@@ -3,7 +3,7 @@
    (thesis: M. Lenkewitz, Bonn 2013, Eqs. (5.46), (5.49), (B.28)-(B.32)), in exact arithmetic at random vectors.
 
    Order 3: the sum of the generated diagrams is the sum of their diagrams (a) and (b), with i M = i T / (4 m^2).
-   Order 4 with pole terms ("OneVertexPerNucleon" -> False; --nucleon-poles): the part that multiplies
+   Order 4 with pole terms ("OneVertexPerNucleon" -> False, the default of generate.py): the part that multiplies
    T = tau1.tau2 - tau1^z tau2^z has the form of their "static" corrections a1 ... a4, b1 in the frame in which the
    pair is at rest after the reaction (the formulas contain the relative momentum p12' only).  It is -1/2 times
    the sum of the printed expressions in the same normalisation.  The factor is the same for every term, and for

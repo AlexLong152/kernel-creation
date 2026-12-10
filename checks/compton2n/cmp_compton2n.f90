@@ -1,4 +1,4 @@
-!> Two-nucleon Compton kernel of kernel-creation, generated with --nucleon-poles, against the kernel of the density
+!> Two-nucleon Compton kernel of kernel-creation, with its pole terms (the default), against the kernel of the density
 !> code: CalcCompton2B of DensityScattering/Compton.2n (https://github.com/AlexLong152/DensityScattering).
 !>
 !> Both are evaluated at random momenta for all pair spins S, S' and isospins T, T' with M_T = 0 and the four linear
