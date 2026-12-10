@@ -3,9 +3,12 @@
    sigma<i>, tau<i> are treated as commuting vectors: an amplitude is at most linear in each, so equality at
    random vectors is equality of the spin-isospin operators. *)
 
-(* contract free pion indices with vectors ein (ain) and eout (aout) *)
-KCcloseIso[x_] := Contract[Expand[x CartesianPair[CartesianIndex[ain], CartesianMomentum[ein]]
-      CartesianPair[CartesianIndex[aout], CartesianMomentum[eout]]]];
+(* contract free pion indices with vectors ein (ain) and eout (aout); an amplitude without such an index (photons,
+   pions of definite charge) is left as it is *)
+KCcloseIso[x_] := Module[{y = x},
+   If[! FreeQ[y, CartesianIndex[ain]], y = Contract[Expand[y CartesianPair[CartesianIndex[ain], CartesianMomentum[ein]]]]];
+   If[! FreeQ[y, CartesianIndex[aout]], y = Contract[Expand[y CartesianPair[CartesianIndex[aout], CartesianMomentum[eout]]]]];
+   y];
 
 KCnum[x_, vals_Association] := Module[{y},
    y = ExpandScalarProduct[EpsEvaluate[KCcloseIso[x]]];

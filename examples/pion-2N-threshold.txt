@@ -1,19 +1,24 @@
-process: pion + 2N -> pion + 2N, order <= 3, kinematics threshold   (the full write-up is pion-diagrams.pdf)
+process: pion + 2N -> pion + 2N, orders 3 ... 3, kinematics threshold   (the full write-up is pion-diagrams.pdf)
+classes of terms:
+  tree: one vertex on every nucleon, joined by pion lines: the Feynman rules of L_piN^(1) (order 2A-1), plus one vertex of L_piN^(2) (1/m, c_i, kappa) per further order
+  pole: a nucleon has several vertices joined by static propagators +-1/omega; the orders of the vertices are separate terms and only their sum is a Feynman amplitude; time orders with a propagator of zero energy are iterations of the potential and are left out
+  delta: as the nucleon-pole terms with a Delta(1232) between two vertices, propagator 1/(+-omega - Delta); if they are used, the constants c_i must be the ones without the Delta contribution
 notation: i*M; Q<i> momentum transferred to nucleon i; p<i> incoming momentum of nucleon i; k, kp probe momenta; w probe energy;
   dot[x,y], eps[x,y,z], comp[v,a], delta[a,b]; tau<i>z = tau_i . e3; epsIn, eps0In, epsOut, eps0Out photon polarizations (out conjugated);
-  ein, eout pion isospin vectors (eout conjugated); N<i>(legs ; legs) vertices of nucleon i in time order, * = L_piN^(2); V<j> meson vertex.
+  ein, eout pion isospin vectors (eout conjugated); N<i>(legs ; legs) vertices of nucleon i in time order, * = L_piN^(2) or b1, =D= a Delta between two
+  vertices, ~ a rho line; V<j> meson vertex.
 
-[1] order 3:  N1(N2,in,out)  N2(N1)
+[1] order 3 tree:  N1(N2,in,out)  N2(N1)
     ((I/8)*(1 + 4*alpha)*gA^2*comp[tau1, aout]*comp[tau2, ain]*dot[Q1, sigma1]*dot[Q1, sigma2])/(F^4*(M^2 + dot[Q1, Q1])) + dot[Q1, sigma1]*dot[Q1, sigma2]*(((I/8)*(1 + 4*alpha)*gA^2*comp[tau1, ain]*comp[tau2, aout])/(F^4*(M^2 + dot[Q1, Q1])) + ((I/2)*alpha*gA^2*delta[ain, aout]*dot[tau1, tau2])/(F^4*(M^2 + dot[Q1, Q1])))
 
-[2] order 3:  N1(N2)  N2(N1,in,out)
+[2] order 3 tree:  N1(N2)  N2(N1,in,out)
     ((I/8)*(1 + 4*alpha)*gA^2*comp[tau1, aout]*comp[tau2, ain]*dot[Q1, sigma1]*dot[Q1, sigma2])/(F^4*(M^2 + dot[Q1, Q1])) + dot[Q1, sigma1]*dot[Q1, sigma2]*(((I/8)*(1 + 4*alpha)*gA^2*comp[tau1, ain]*comp[tau2, aout])/(F^4*(M^2 + dot[Q1, Q1])) + ((I/2)*alpha*gA^2*delta[ain, aout]*dot[tau1, tau2])/(F^4*(M^2 + dot[Q1, Q1])))
 
-[3] order 3:  N1(N2,in)  N2(N1,out)
+[3] order 3 tree:  N1(N2,in)  N2(N1,out)
     ((-1/4*I)*M^2*comp[tau1, aout]*comp[tau2, ain])/(F^4*dot[Q1, Q1]) + ((I/4)*M^2*delta[ain, aout]*dot[tau1, tau2])/(F^4*dot[Q1, Q1])
 
-[4] order 3:  N1(N2,out)  N2(N1,in)
+[4] order 3 tree:  N1(N2,out)  N2(N1,in)
     ((-1/4*I)*M^2*comp[tau1, ain]*comp[tau2, aout])/(F^4*dot[Q1, Q1]) + ((I/4)*M^2*delta[ain, aout]*dot[tau1, tau2])/(F^4*dot[Q1, Q1])
 
-[5] order 3:  N1(V1)  N2(V1)  V1(N1,N2,in,out)
+[5] order 3 tree:  N1(V1)  N2(V1)  V1(N1,N2,in,out)
     ((-1/4*I)*comp[tau1, aout]*comp[tau2, ain]*(4*alpha*gA^2*M^2 + gA^2*dot[Q1, Q1] + 4*alpha*gA^2*dot[Q1, Q1])*dot[Q1, sigma1]*dot[Q1, sigma2])/(F^4*(M^2 + dot[Q1, Q1])^2) + dot[Q1, sigma1]*dot[Q1, sigma2]*(((-1/4*I)*comp[tau1, ain]*comp[tau2, aout]*(4*alpha*gA^2*M^2 + gA^2*dot[Q1, Q1] + 4*alpha*gA^2*dot[Q1, Q1]))/(F^4*(M^2 + dot[Q1, Q1])^2) - ((I/4)*(gA^2*M^2*delta[ain, aout] + 4*alpha*gA^2*M^2*delta[ain, aout] + 4*alpha*gA^2*delta[ain, aout]*dot[Q1, Q1])*dot[tau1, tau2])/(F^4*(M^2 + dot[Q1, Q1])^2))

@@ -15,15 +15,37 @@
    Pion field:  u = exp( i tau.pi g(pi^2/F^2) / (2F) ),  g(x) = 1 + (alpha + 1/6) x + alpha2 x^2
      (alpha = -1/6 exponential, alpha = 0 sigma gauge; observables do not depend on alpha).
 
+   Delta(1232), static (BKM Eq. (3.71); Machleidt, Entem, Phys. Rep. 503 (2011) 1, Eq. (6.1); b1 term of Hemmert,
+   Holstein, Kambor, J. Phys. G 24 (1998) 1831):
+     L_Delta   = - T^+mu_a ( i v.D^ab - DeltaM delta^ab ) T_mu^b                    DeltaM = m_Delta - m_N
+     L_piND^(1) = gpiND ( T^+mu_a w^a_mu N + h.c. ),      w^a_mu = 1/2 <tau^a u_mu>   gpiND = h_A/2
+     L_gND^(2)  = (i b1/m) ( T^+mu_a S^nu f+^a_munu N + h.c. ),   f+^a_munu = 1/2 <tau^a f+_munu>
+                  (b1 as in Compton.1n of DensityScattering: static form (e b1/2m)(S^+.B T^+_3 + h.c.), which gives
+                   beta_M1 = 2 alpha_em b1^2/(9 DeltaM m^2) from the Delta pole)
+   In the rest frame T^0 = 0 and T^i carries the 2x4 transition matrices: a vertex N -> Delta has S^+_i T^+_a, the
+   vertex Delta -> N has S_i T_a, and S_i S^+_j = (2 delta_ij - i eps_ijk sigma_k)/3, likewise for T and tau.  With
+   sigma.T = 0 the b1 term reduces to (b1/4m) eps^ijk f+^a_ij T^k.  Not included: couplings of two Deltas (the pi
+   Delta Delta coupling g1; the charge of the Delta, which does not couple to a transverse real photon).
+   rho(770), vector field rho_mu = tau^a rho^a_mu that transforms like the nucleon bilinears (Ecker et al., Phys.
+   Lett. B 223 (1989) 425, model II; the rho pi pi coupling in the form of BKM, footnote on p. 48):
+     L_rho      = - 1/8 <rho_munu rho^munu> + mrho^2/4 <rho_mu rho^mu>,   rho_munu = nabla_mu rho_nu - nabla_nu rho_mu,
+                  nabla_mu rho_nu = d_mu rho_nu + [Gamma_mu, rho_nu]
+     L_rhopipi  = - (i grpp F^2 / 4 mrho^2) <rho_munu [u^mu, u^nu]>     (on the mass shell: grpp eps^abc rho^a_mu pi^b d^mu pi^c)
+     L_rhoN     = N^+ { (grNN/2) v.rho - (i grNN (1 + krho)/4m) [S^mu,S^nu] rho_munu } N
+     L_gammarho = - (e Frho / 4 mrho) F^munu <tau_3 rho_munu>             (no contribution for real photons)
+   A rho line counts two orders higher than a pion line (1/mrho^2 in place of 1/q^2).
+
    Method.  A vertex with legs j = 1..n: each field is a sum over legs, pi^a = Sum eps_j E_j^a exp(-i q_j.x),
    A_mu = Sum eps_j pol_j_mu exp(-i q_j.x), with q_j incoming four-momenta.  d_mu is the derivation
    Sum_j (-i q_j_mu) eps_j d/d eps_j (plus -i pN_mu when it acts on the incoming nucleon N).  The vertex is
    i * (coefficient of eps_1 ... eps_n).  2x2 isospin matrices are iso[s, V] = s + i tau.V, V a Cartesian
    vector with the free index CartesianIndex[$fi].
 
-   Output symbols (legs incoming):  q<j> (Momentum), b<j> (CartesianIndex of a pion leg), pol<j> (photon
-   polarization), v, S (spin, S.v = 0), SA/SB (the pair in [S^mu,S^nu] X_mu Y_nu), pN, pNp (residual momenta of
-   the incoming and outgoing nucleon), tauN (nucleon isospin vector), e3 (isospin 3-axis).
+   Output symbols (legs incoming):  q<j> (Momentum), b<j> (CartesianIndex of a pion or rho leg), pol<j> (photon or
+   rho polarization), v, S (spin, S.v = 0), SA/SB (the pair in [S^mu,S^nu] X_mu Y_nu), pN, pNp (residual momenta of
+   the incoming and outgoing nucleon), tauN (nucleon isospin vector), e3 (isospin 3-axis); for a vertex between
+   nucleon and Delta: ST (the transition spin vector, T^mu), STA/STB (the pair in T^mu S^nu X_mu Y_nu), tauT (the
+   isospin transition vector).
 *)
 
 $FeynCalcStartupMessages = False;
@@ -72,6 +94,8 @@ iso1 = iso[1, 0];
 (* legs: list like {"pi","pi","A"}; global $KClegs set by KCwithLegs *)
 KCpiField[legs_] := Sum[If[legs[[j]] === "pi", eps[j] CartesianPair[KC$fi, KCcm[KCsym["E", j]]], 0], {j, Length[legs]}];
 KCAfield[legs_, mu_] := Sum[If[legs[[j]] === "A", eps[j] FV[KCsym["pol", j], mu], 0], {j, Length[legs]}];
+(* rho_mu = tau.rho_mu = iso[0, -i rho^a_mu] *)
+KCrho[legs_, mu_] := iso[0, -I Sum[If[legs[[j]] === "rho", eps[j] FV[KCsym["pol", j], mu] CartesianPair[KC$fi, KCcm[KCsym["E", j]]], 0], {j, Length[legs]}]];
 
 (* d_mu on a function of the fields; withN: also the factor of the incoming nucleon *)
 KCd[x_, mu_, legs_] := KCtrunc[Sum[-I FV[KCsym["q", j], mu] eps[j] D[x, eps[j]], {j, Length[legs]}]];
@@ -114,8 +138,32 @@ KCfplus[legs_, mu_, nu_] := Module[{b = KCblocks[legs], Fmn},
    Fmn = isoPlus[KCd[KCr[legs, nu], mu, legs], isoScale[-1, KCd[KCr[legs, mu], nu, legs]]];
    isoPlus[isoMul[b["u"], Fmn, b["ud"]], isoMul[b["ud"], Fmn, b["u"]]]];
 
+(* rho_munu = nabla_mu rho_nu - nabla_nu rho_mu,  nabla_mu X = d_mu X + [Gamma_mu, X] *)
+KCrhoFS[legs_, mu_, nu_] := Module[{rm = KCrho[legs, mu], rn = KCrho[legs, nu]},
+   isoPlus[KCd[rn, mu, legs], isoComm[KCGamma[legs, mu], rn], isoScale[-1, KCd[rm, nu, legs]], isoScale[-1, isoComm[KCGamma[legs, nu], rm]]]];
+
 (* ---------- Lagrangian pieces (operators between N^+ ... N, or pure-pion scalars) ---------- *)
 KClm[] := LorentzIndex[Unique["mu"]];
+
+(* mesons with a rho: kinetic and mass term (their two-point part is the propagator), rho pi pi, gamma-rho mixing *)
+LrhoMeson[legs_] := Module[{mu = KClm[], nu = KClm[], fs, r, um, un, Fmn},
+   fs = KCrhoFS[legs, mu, nu]; r = KCrho[legs, mu]; um = KCumu[legs, mu]; un = KCumu[legs, nu];
+   Fmn = isoPlus[KCd[KCr[legs, nu], mu, legs], isoScale[-1, KCd[KCr[legs, mu], nu, legs]]];   (* e Q F_munu *)
+   -1/8 isoTr[isoMul[fs, fs]] + mrho^2/4 isoTr[isoMul[r, r]] - I grpp F^2/(4 mrho^2) isoTr[isoMul[fs, isoComm[um, un]]] -
+    Frho/(2 mrho) isoTr[isoMul[isoPlus[Fmn, isoScale[-1/2 isoTr[Fmn], iso1]], fs]]];
+(* the last term: e F_munu <tau_3 rho_munu> = 2 <(e Q F_munu - its trace part) rho_munu> *)
+
+(* rho N N, returned by order *)
+LrhoN[legs_] := Module[{mu = KClm[], nu = KClm[]},
+   <|"LO" -> isoScale[grNN/2 FV[v, mu], KCrho[legs, mu]],
+    "NLO" -> isoScale[-I grNN (1 + krho)/(4 mN) FV[SA, mu] FV[SB, nu], KCrhoFS[legs, mu, nu]]|>];
+
+(* nucleon - Delta transition operators; the same expression for N -> Delta and Delta -> N (see the header).
+   1/2 <tau^a X> of X = iso[s, V] is i V^a; the isovector index is contracted with tauT *)
+KCisoTrans[iso[_, V_]] := I KCcontract[V /. KC$fi -> KCcm[tauT]];
+LpiND[legs_] := Module[{mu = KClm[], nu = KClm[]},
+   <|"LO" -> gpiND KCcontract[FV[ST, mu] KCisoTrans[KCumu[legs, mu]]],
+    "NLO" -> I b1/mN KCcontract[FV[STA, mu] FV[STB, nu] KCisoTrans[KCfplus[legs, mu, nu]]]|>];
 
 LpipiLO[legs_] := Module[{b = KCblocks[legs], mu = KClm[], DU, DUd, r},
    r = KCr[legs, mu];
@@ -124,7 +172,8 @@ LpipiLO[legs_] := Module[{b = KCblocks[legs], mu = KClm[], DU, DUd, r},
    F^2/4 isoTr[isoMul[DU, DUd]] + F^2 M^2/4 isoTr[isoPlus[b["U"], b["Ud"]]]];
 
 LpiNLO[legs_] := Module[{mu = KClm[]},
-   isoPlus[isoScale[I FV[v, mu], KCGamma[legs, mu]], isoScale[gA FV[S, mu], KCumu[legs, mu]]]];
+   isoPlus[isoScale[I FV[v, mu], KCGamma[legs, mu]], isoScale[gA FV[S, mu], KCumu[legs, mu]],
+    If[MemberQ[legs, "rho"], LrhoN[legs]["LO"], iso[0, 0]]]];
 
 (* NLO pieces, returned separately so that they can be switched off *)
 LpiNNLO[legs_] := Module[{b = KCblocks[legs], mu = KClm[], nu = KClm[], al = KClm[], be = KClm[], vu, kin, sdv, out},
@@ -146,6 +195,7 @@ LpiNNLO[legs_] := Module[{b = KCblocks[legs], mu = KClm[], nu = KClm[], al = KCl
    out["mag"] = Module[{fp = KCfplus[legs, mu, nu]},
       isoScale[-I/(4 mN) FV[SA, mu] FV[SB, nu],
        isoPlus[isoScale[1 + kv, fp], iso[(ks - kv)/2 isoTr[fp], 0]]]];
+   If[MemberQ[legs, "rho"], out["rho"] = LrhoN[legs]["NLO"]];
    out];
 
 (* ---------- vertex rules ---------- *)
@@ -167,7 +217,14 @@ VertexN[legs_List, part_String] := VertexN[legs, part] = Module[{x},
 (* L_pipi^(2) with r_mu = l_mu is invariant under U <-> U^+, that is pi -> -pi, so a meson vertex with an odd number
    of pions vanishes for any number of photons.  The expansion gives the same (checks/check_piA_paper.wls does it for
    one and three pions) but needs minutes for five pions, which three nucleons and two pion probes ask for. *)
-VertexPi[legs_List] /; OddQ[Count[legs, "pi"]] := 0;
-VertexPi[legs_List] := VertexPi[legs] = Expand[I KCcoef[LpipiLO[legs], legs]];
+VertexPi[legs_List] /; FreeQ[legs, "rho"] && OddQ[Count[legs, "pi"]] := 0;
+VertexPi[legs_List] := VertexPi[legs] = Expand[I KCcoef[If[MemberQ[legs, "rho"], LrhoMeson[legs], LpipiLO[legs]], legs]];
+
+(* vertex between nucleon and Delta (either direction): linear in ST or the pair STA, STB, and in tauT *)
+VertexND[legs_List, part_String] := VertexND[legs, part] = Expand[I KCcoef[LpiND[legs][part], legs]];
 
 PionPropagator[q2_] := I/(q2 - M^2);
+(* static Delta: i/(E - DeltaM) times the spin-3/2 and isospin-3/2 projectors, which are in S_i S^+_j and T_a T^+_b;
+   rho: -i (g^munu - q^mu q^nu/mrho^2)/(q^2 - mrho^2) *)
+DeltaPropagator[en_] := I/(en - DeltaM);
+RhoPropagator[q2_] := I/(q2 - mrho^2);

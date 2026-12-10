@@ -18,6 +18,11 @@ module kc_support
   real(dp), public :: c1 = -0.81e-3_dp, c2 = 3.28e-3_dp, c3 = -4.69e-3_dp, c4 = 3.40e-3_dp
   real(dp), public :: kv = 3.706_dp, ks = -0.120_dp
   real(dp), public :: alpha = 0.0_dp, alpha2 = 0.0_dp ! pion-field parametrization (observables independent)
+  ! Delta(1232): pi N Delta coupling h_A/2, gamma N Delta coupling, m_Delta - m_N (values of DensityScattering)
+  real(dp), public :: gpiND = 1.425_dp, b1 = 5.0_dp, DeltaM = 293.0_dp
+  ! rho(770): mass, rho pi pi coupling (from the width), rho N N vector coupling (universality: = grpp),
+  ! tensor-to-vector ratio, coupling to the photon (from the width to e+ e-)
+  real(dp), public :: mrho = 775.26_dp, grpp = 5.94_dp, grNN = 5.94_dp, krho = 6.0_dp, Frho = 154.0_dp
   public :: pauli, structure, kc_operator, cg2, kc_couple2, pion_state
 
 contains

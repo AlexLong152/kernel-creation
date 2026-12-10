@@ -4,8 +4,10 @@
 #
 #   checks/compton2n/run.sh /path/to/DensityScattering [number of points]
 #
-# The path can also be given as KC_DENSITYSCATTERING. Needs the kernel with pole terms:
-#   python generate.py --n=2 --order=4 --in=photon --out=photon --nucleon-poles
+# The path can also be given as KC_DENSITYSCATTERING. Needs the kernel
+#   python generate.py --n=2 --order=4 --in=photon --out=photon
+# of which the terms of the classes tree and pole are compared (the density code has no Delta terms and no recoil
+# corrections in this kernel).
 # Compiler: KC_FC, else FC, else gfortran. The build goes to checks/compton2n/build.
 set -e
 here=$(cd "$(dirname "$0")" && pwd)
@@ -13,13 +15,13 @@ root=$(cd "$here/../.." && pwd)
 ds=${1:-$KC_DENSITYSCATTERING}
 npts=${2:-5}
 fc=${KC_FC:-${FC:-gfortran}}
-kdir=${KC_KERNEL_DIR:-$root/out/n2_o4_photon_photon_poles}
-kernel=$kdir/kernel_n2_o4_photon_photon_poles.f90
+kdir=${KC_KERNEL_DIR:-$root/out/n2_o4_photon_photon}
+kernel=$kdir/kernel_n2_o4_photon_photon.f90
 if [ -z "$ds" ] || [ ! -f "$ds/Compton.2n/2Bspinisospintrans.f" ]; then
   echo "usage: $0 /path/to/DensityScattering [points]   (no Compton.2n/2Bspinisospintrans.f in '$ds')" >&2; exit 2
 fi
 if [ ! -f "$kernel" ]; then
-  echo "missing $kernel: run  python generate.py --n=2 --order=4 --in=photon --out=photon --nucleon-poles" >&2; exit 2
+  echo "missing $kernel: run  python generate.py --n=2 --order=4 --in=photon --out=photon" >&2; exit 2
 fi
 ds=$(cd "$ds" && pwd)
 mkdir -p "$here/build"

@@ -16,7 +16,7 @@
 !> Usage: cmp_compton2n [number of points]      exit status 1 if a block with T' = T differs by more than 1e-9
 program cmp_compton2n
   use kc_support
-  use kernel_n2_o4_photon_photon_poles
+  use kernel_n2_o4_photon_photon
   implicit none
   integer, parameter :: odelta2 = 3, odelta4 = 6          ! common-densities/calctype.def
   real(dp), parameter :: tol = 1.0e-9_dp
@@ -107,6 +107,8 @@ contains
     Q(:,1) = ppv - pv + (kin - kout) / 2; Q(:,2) = pv - ppv + (kin - kout) / 2
     Clo = 0; Call = 0
     do id = 1, ndiag
+      ! the density code has the static Feynman diagrams: no Delta terms, no recoil corrections
+      if (diagkind(id) /= 'tree' .and. diagkind(id) /= 'pole') cycle
       call amplitude(id, Q, P, kin, kout, w, cmplx(ea, 0, dp), (0.0_dp, 0.0_dp), cmplx(eb, 0, dp), (0.0_dp, 0.0_dp), z3, z3, C)
       Call = Call + C
       if (index(diagname(id), '*') == 0) Clo = Clo + C
